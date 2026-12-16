@@ -116,6 +116,7 @@ The following parameters are used to define a trace-based workload:
 7. **Initial_Occupancy_Percentage:** the percentage of the storage space (i.e., logical pages) that is filled during preconditioning. Range = {all integer values in the range 1 to 100}.
 8. **File_Path:** the relative/absolute path to the input trace file.
 9. **Percentage_To_Be_Executed:** the percentage of requests in the input trace file that should be executed. Range = {all integer values in the range 1 to 100}.
+    - **Out_Of_Range_Policy:** handling of a trace request that does not fit entirely in the flow's logical address range. `ERROR` (default) stops the run; `SKIP` drops the whole request and keeps the arrival times of the others. Addresses are never folded. With `SKIP`, percentages and replay counts apply to the kept requests, and the results report kept and skipped counts. Range = {ERROR, SKIP}.
 10. **Relay_Count:** a positive value repeats the trace exactly that many times. A value of zero repeats the full trace until the first SSD reaches EOL; `Percentage_To_Be_Executed` is ignored in this mode. Negative values are invalid.
 11. **Time_Unit:** the unit of arrival times in the input trace file. Range = {PICOSECOND, NANOSECOND, MICROSECOND}
 
